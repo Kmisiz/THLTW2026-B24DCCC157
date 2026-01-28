@@ -48,6 +48,12 @@
 		icon: 'BookOutlined',
 		component: './Bai1',
 	},
+  {
+    path: '/bai-2',
+    name: 'Bài Tập 2',
+    icon: 'BookOutlined',
+    component: './Bai2',
+  },
 
 	// DANH MUC HE THONG
 	// {

@@ -1,7 +1,7 @@
 import getProducts from '@/models/sanpham';
-import type { ColumnsType } from 'antd/es/table';
 import type { PopconfirmProps } from 'antd';
 import { Button, Form, Input, InputNumber, message, Modal, Popconfirm, Space, Table } from 'antd';
+import type { ColumnsType } from 'antd/es/table';
 import { useEffect, useMemo, useState } from 'react';
 import InputSearch from './components/InputSearch';
 interface ProductItem {
@@ -11,16 +11,16 @@ interface ProductItem {
   quantity: number;
 }
 
-const App = () => {
+const QuanLyKho = () => {
   const [messageApi, contextHolder] = message.useMessage();
-  const [data, setData] = useState<ProductItem[]>([]);
-  const [visible, setVisible] = useState<boolean>(false);
+  const [sanPham, setSanPham] = useState<ProductItem[]>([]);
+  const [showModal, setShowModal] = useState<boolean>(false);
   const [isEdit, setIsEdit] = useState<boolean>(false);
-  const [row, setRow] = useState<ProductItem>();
+  const [selectedRow, setSelectedRow] = useState<ProductItem>();
   const success = () => {
     messageApi.open({
       type: 'success',
-      content: isEdit ?   'Sửa sản phẩm thành công!' : 'Thêm sản phẩm thành công!',
+      content: isEdit ? 'Sửa sản phẩm thành công!' : 'Thêm sản phẩm thành công!',
     });
   };
   const confirm: PopconfirmProps['onConfirm'] = (e) => {
@@ -36,50 +36,50 @@ const App = () => {
     const dataLocal = JSON.parse(localStorage.getItem('products_data') || '[]');
     if (!dataLocal?.length) {
       localStorage.setItem('products_data', JSON.stringify(getProducts));
-      setData(getProducts);
+      setSanPham(getProducts);
     } else {
-      setData(dataLocal);
+      setSanPham(dataLocal);
     }
   }, []);
 
   const handleAdd = () => {
-    setVisible(true);
+    setShowModal(true);
     setIsEdit(false);
-    setRow(undefined);
+    setSelectedRow(undefined);
   };
 
   const handleEdit = (record: ProductItem) => {
-    setVisible(true);
+    setShowModal(true);
     setIsEdit(true);
-    setRow(record);
+    setSelectedRow(record);
   };
 
   const handleDelete = (record: ProductItem) => {
-    const newData = data.filter((item: ProductItem) => item.id !== record.id);
+    const newData = sanPham.filter((item: ProductItem) => item.id !== record.id);
     localStorage.setItem('products_data', JSON.stringify(newData));
-    setData(newData);
+    setSanPham(newData);
   };
   const [keyword, setKeyword] = useState('');
 
   const filteredData = useMemo(() => {
-    if (!keyword) return data;
+    if (!keyword) return sanPham;
 
-    return data.filter(item => item.name.toLowerCase().includes(keyword.toLowerCase()));
-  }, [keyword, data]);
+    return sanPham.filter(item => item.name.toLowerCase().includes(keyword.toLowerCase()));
+  }, [keyword, sanPham]);
   const onFinish = (values: any) => {
     let newData: ProductItem[] = [];
-    if (isEdit && row) {
-      newData = data.map((item: ProductItem) => (item.id === row.id ? { ...item, ...values } : item));
+    if (isEdit && selectedRow) {
+      newData = sanPham.map((item: ProductItem) => (item.id === selectedRow.id ? { ...item, ...values } : item));
     } else {
       const newProduct = {
         ...values,
         id: Math.random().toString(36).substr(2, 9),
       };
-      newData = [newProduct, ...data];
+      newData = [newProduct, ...sanPham];
     }
     localStorage.setItem('products_data', JSON.stringify(newData));
-    setData(newData);
-    setVisible(false);
+    setSanPham(newData);
+    setShowModal(false);
     success();
   };
 
@@ -147,7 +147,7 @@ const App = () => {
       {contextHolder}
       <InputSearch onSearch={setKeyword} />
       <Button type='primary' onClick={handleAdd} style={{ marginBottom: 16 }}>
-        + Thêm sản phẩm
+        Thêm mới
       </Button>
 
       <Table columns={columns} dataSource={filteredData} rowKey='id' pagination={{ pageSize: 10 }} />
@@ -156,10 +156,10 @@ const App = () => {
         destroyOnClose
         footer={false}
         title={isEdit ? 'Sửa sản phẩm' : 'Thêm sản phẩm'}
-        visible={visible}
-        onCancel={() => setVisible(false)}
+        visible={showModal}
+        onCancel={() => setShowModal(false)}
       >
-        <Form layout='vertical' onFinish={onFinish} initialValues={row}>
+        <Form layout='vertical' onFinish={onFinish} initialValues={selectedRow}>
           <Form.Item
             label='Tên sản phẩm'
             name='name'
@@ -175,14 +175,14 @@ const App = () => {
             name='quantity'
             rules={[
               { required: true, message: 'Vui lòng nhập số lượng!' },
-              {type: 'number', min: 0, message: 'Số lượng không được âm!'}
+              { type: 'number', min: 0, message: 'Số lượng không được âm!' }
             ]}
           >
             <InputNumber style={{ width: '100%' }} min={1} />
           </Form.Item>
           <div style={{ textAlign: 'right', marginTop: 16 }}>
             <Space>
-              <Button onClick={() => setVisible(false)}>Hủy</Button>
+              <Button onClick={() => setShowModal(false)}>Hủy</Button>
               <Button type='primary' htmlType='submit'>
                 {isEdit ? 'Lưu thay đổi' : 'Thêm mới'}
               </Button>
@@ -194,4 +194,4 @@ const App = () => {
   );
 };
 
-export default App;
+export default QuanLyKho;

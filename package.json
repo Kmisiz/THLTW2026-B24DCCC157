@@ -65,6 +65,7 @@
     "antd-img-crop": "^4.2.4",
     "apexcharts": "^4.0.0",
     "axios": "^0.21.1",
+    "bootstrap-icons": "^1.13.1",
     "classnames": "^2.2.6",
     "fs-extra": "^11.2.0",
     "js-file-download": "^0.4.12",

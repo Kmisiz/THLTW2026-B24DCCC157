@@ -71,6 +71,23 @@
       },
     ],
   },
+  {
+    path: '/th02',
+    name: 'Bài thực hành 02',
+    icon: 'BookOutlined',
+    routes: [
+      {
+        path: '/th02/bai1',
+        name: 'Oản tù tì',
+        component: './TH02/OanTuTi',
+      },
+      {
+        path: '/th02/bai2',
+        name: 'Quản lí ngân hàng câu hỏi tự luận',
+        component: './TH02/QuanLyNganHangCauHoiTuLuan',
+      },
+    ],
+  },
   // DANH MUC HE THONG
   // {
   // 	name: 'DanhMuc',

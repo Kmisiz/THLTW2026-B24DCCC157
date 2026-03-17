@@ -88,6 +88,33 @@
       },
     ],
   },
+  {
+    path: '/th03',
+    name: 'Bài thực hành 03',
+    icon: 'BookOutlined',
+    routes: [
+      {
+        path: '/th03/quan-ly-nhan-vien-dich-vu',
+        name: 'Quản lý nhân viên & dịch vụ',
+        component: './TH03/QuanLyNhanVienVaDichVu',
+      },
+      {
+        path: '/th03/quan-ly-lich-hen',
+        name: 'Quản lý lịch hẹn',
+        component: './TH03/QuanLyLichHen',
+      },
+      {
+        path: '/th03/danh-gia-dich-vu-nhan-vien',
+        name: 'Đánh giá dịch vụ & nhân viên',
+        component: './TH03/DanhGiaDichVuNhanVien',
+      },
+      {
+        path: '/th03/thong-ke-bao-cao',
+        name: 'Thống kê & báo cáo',
+        component: './TH03/ThongKeBaoCao',
+      },
+    ],
+  },
   // DANH MUC HE THONG
   // {
   // 	name: 'DanhMuc',

@@ -1,4 +1,3 @@
-
 export default [
   {
     path: '/user',
@@ -172,8 +171,50 @@ export default [
         path: '/th05/bao-cao-va-thong-ke',
         name: 'Báo cáo và thống kê',
         component: './TH05/BaoCaoVaThongKe',
-      }
-    ]
+      },
+    ],
+  },
+  {
+    path: '/th06',
+    name: 'Bài thực hành 06',
+    icon: 'BookOutlined',
+    component: './TH06/index.tsx',
+    routes: [
+      {
+        path: '/th06/trang-chu',
+        name: 'Trang chủ',
+        component: './TH06/pages/TrangChu/index',
+      },
+      {
+        path: '/th06/lich-trinh-du-lich',
+        name: 'Lịch trình du lịch',
+        component: './TH06/pages/LichTrinhDuLich/index',
+      },
+      {
+        path: '/th06/quan-ly-ngan-sach',
+        name: 'Quản lý ngân sách',
+        component: './TH06/pages/QuanLyNganSach/index',
+      },
+      {
+        path: '/th06/quan-ly-diem-den',
+        name: 'Quản lý điểm đến',
+        component: './TH06/pages/QuanTri/QuanLyDiemDen',
+      },
+      {
+        path: '/th06/thong-ke',
+        name: 'Thống kê',
+        component: './TH06/pages/BaoCaoThongKe',
+      },
+      {
+        path: '/th06/ca-nhan',
+        name: 'Cá nhân',
+        component: './TH06/pages/CaNhan',
+      },
+      {
+        path: '/th06',
+        redirect: '/th06/trang-chu',
+      },
+    ],
   },
   // DANH MUC HE THONG
   // {

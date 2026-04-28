@@ -260,6 +260,44 @@ export default [
       },
     ],
   },
+  {
+    path: '/th08',
+    name: 'Ứng dụng theo dõi sức khỏe',
+    icon: 'BookOutlined',
+    component: './TH08/index',
+    routes: [
+      {
+        path: '/th08/trang-chu',
+        name: 'Trang chủ',
+        component: './TH08/pages/TrangChu/index',
+      },
+      {
+        path: '/th08/nhat-ky-tap-luyen',
+        name: 'Nhật ký tập luyện',
+        hideInMenu: true,
+        component: './TH08/pages/NhatKyTapLuyen/index',
+      },
+      {
+        path: '/th08/nhat-ky-chi-so-suc-khoe',
+        name: 'Nhật ký chỉ số sức khỏe',
+        component: './TH08/pages/NhatKyChiSoSucKhoe/index',
+      },
+      {
+        path: '/th08/quan-ly-muc-tieu',
+        name: 'Quản lý mục tiêu',
+        component: './TH08/pages/QuanLyMucTieu/index',
+      },
+      {
+        path: '/th08/thu-vien-bai-tap',
+        name: 'Thư viện bài tập',
+        component: './TH08/pages/ThuVienBaiTap/index',
+      },
+      {
+        path: '/th08',
+        redirect: '/th08/trang-chu',
+      },
+    ],
+  },
   // DANH MUC HE THONG
   // {
   // 	name: 'DanhMuc',

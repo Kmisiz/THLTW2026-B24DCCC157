@@ -298,6 +298,33 @@ export default [
       },
     ],
   },
+  {
+    path: '/th09',
+    name: 'Ứng dụng theo dõi công việc cá nhân',
+    icon:'TableOutlined',
+    component: './TH09/index',
+    routes: [
+      {
+        path: '/th09/dashboard',
+        name: 'Dashboard',
+        component: './TH09/pages/Dashboard/index',
+      },
+      {
+        path: '/th09/kanban-board',
+        name: 'Kanban Board',
+        component: './TH09/pages/KanbanBoard/index',
+      },
+      {
+        path: '/th09/task-list',
+        name: 'Task List',
+        component: './TH09/pages/TaskList/index',
+      },
+      {
+        path: '/th09',
+        redirect: '/th09/dashboard',
+      },
+    ]
+  },
   // DANH MUC HE THONG
   // {
   // 	name: 'DanhMuc',
